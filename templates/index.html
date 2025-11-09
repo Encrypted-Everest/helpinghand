@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIVERSAL DOWNLOADER • 1000+ Platforms</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-rapid': 'pulse 0.7s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #ff0080, 0 0 10px #ff0080, 0 0 15px #ff0080' },
+                            '100%': { boxShadow: '0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .brutal-border {
+            border: 3px solid #000;
+            box-shadow: 8px 8px 0px #000;
+        }
+        .brutal-border-hover:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 12px 12px 0px #000;
+        }
+        .platform-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .platform-card:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+        .pulse-rapid {
+            animation: pulse 0.7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .progress-glow {
+            background: linear-gradient(90deg, #ff0080, #00ff88, #0080ff);
+            background-size: 300% 100%;
+            animation: gradient-shift 2s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .loading-dots:after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body class="font-poppins">
+    <!-- Animated Background -->
+    <div class="fixed inset-0 opacity-10">
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-600 animate-pulse"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-block bg-white brutal-border px-8 py-4 mb-6 transform rotate-1 hover:rotate-0 transition-transform">
+                <h1 class="text-5xl font-black bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    <i class="fas fa-bolt mr-4"></i>UNIVERSAL DOWNLOADER
+                </h1>
+            </div>
+            <p class="text-xl text-white font-bold mb-4">DOWNLOAD FROM 1000+ PLATFORMS • LIGHTNING FAST</p>
+            <div class="flex flex-wrap justify-center gap-2 mb-4">
+                <span class="glass px-3 py-1 rounded-full text-white text-sm font-bold border-2 border-white">YouTube</span>
+                <span class="glass px-3 py-1 rounded-full text-white text-sm font-bold border-2 border-white">TikTok</span>
+                <span class="glass px-3 py-1 rounded-full text-white text-sm font-bold border-2 border-white">Instagram</span>
+                <span class="glass px-3 py-1 rounded-full text-white text-sm font-bold border-2 border-white">Twitter</span>
+                <span class="glass px-3 py-1 rounded-full text-white text-sm font-bold border-2 border-white">Facebook</span>
+                <span class="glass px-3 py-1 rounded-full text-white text-sm font-bold border-2 border-white">+995 MORE</span>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="max-w-4xl mx-auto">
+            <div class="glass brutal-border rounded-3xl p-8 mb-8 transform hover:scale-[1.01] transition-transform">
+                <!-- URL Input -->
+                <div class="mb-8">
+                    <label class="block text-white text-lg font-black mb-4">
+                        <i class="fas fa-link mr-2"></i>PASTE URL ANYWHERE
+                    </label>
+                    <div class="flex space-x-3">
+                        <input 
+                            type="url" 
+                            id="url" 
+                            placeholder="https://www.youtube.com/watch?v=... | https://tiktok.com/... | https://instagram.com/..."
+                            class="flex-1 px-6 py-4 bg-white brutal-border rounded-2xl focus:ring-4 focus:ring-purple-500 focus:border-transparent outline-none font-medium text-gray-800 text-lg transition-all brutal-border-hover"
+                        >
+                        <button 
+                            onclick="getVideoInfo()" 
+                            id="checkBtn"
+                            class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white brutal-border rounded-2xl hover:from-purple-700 hover:to-pink-700 font-black text-lg transition-all brutal-border-hover"
+                        >
+                            <i class="fas fa-bolt mr-2"></i>PARSE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading Animation -->
+                <div id="loadingSection" class="hidden text-center py-8">
+                    <div class="inline-flex flex-col items-center">
+                        <div class="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin mb-4"></div>
+                        <p class="text-white font-bold text-lg loading-dots">PARSING CONTENT</p>
+                        <p id="loadingTime" class="text-white opacity-80 text-sm mt-2"></p>
+                    </div>
+                </div>
+
+                <!-- Video Info -->
+                <div id="videoInfo" class="hidden mb-8">
+                    <div class="glass rounded-2xl p-6 brutal-border">
+                        <div class="flex flex-col md:flex-row space-4">
+                            <img id="thumbnail" src="" alt="Thumbnail" class="w-full md:w-48 h-36 object-cover rounded-xl brutal-border mb-4 md:mb-0">
+                            <div class="flex-1 md:ml-6">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div>
+                                        <div id="platformBadge" class="inline-flex items-center px-3 py-1 rounded-full text-white text-sm font-black mb-2">
+                                            <i id="platformIcon" class="fas fa-globe mr-2"></i>
+                                            <span id="platformName">Platform</span>
+                                        </div>
+                                        <h3 id="videoTitle" class="font-black text-white text-xl leading-tight"></h3>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-white">
+                                    <div class="text-center">
+                                        <i class="fas fa-user text-pink-400 mb-1"></i>
+                                        <div class="font-bold text-sm" id="uploader"></div>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-clock text-green-400 mb-1"></i>
+                                        <div class="font-bold text-sm" id="duration"></div>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-eye text-blue-400 mb-1"></i>
+                                        <div class="font-bold text-sm" id="views"></div>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-rocket text-yellow-400 mb-1"></i>
+                                        <div class="font-bold text-sm" id="processingTime"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Options -->
+                <div id="downloadOptions" class="hidden">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <!-- Format Selection -->
+                        <div class="glass rounded-2xl p-6 brutal-border">
+                            <label class="block text-white text-lg font-black mb-4">
+                                <i class="fas fa-file-video mr-2"></i>FORMAT
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="format-option">
+                                    <input type="radio" name="format" value="mp4" checked class="hidden">
+                                    <div class="bg-white brutal-border rounded-xl p-4 text-center cursor-pointer transition-all hover:scale-105 active:scale-95">
+                                        <i class="fas fa-video text-2xl text-purple-600 mb-2"></i>
+                                        <div class="font-black text-gray-800">MP4 VIDEO</div>
+                                    </div>
+                                </label>
+                                <label class="format-option">
+                                    <input type="radio" name="format" value="mp3" class="hidden">
+                                    <div class="bg-white brutal-border rounded-xl p-4 text-center cursor-pointer transition-all hover:scale-105 active:scale-95">
+                                        <i class="fas fa-music text-2xl text-pink-600 mb-2"></i>
+                                        <div class="font-black text-gray-800">MP3 AUDIO</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Quality Selection -->
+                        <div id="qualityOptions" class="glass rounded-2xl p-6 brutal-border">
+                            <label class="block text-white text-lg font-black mb-4">
+                                <i class="fas fa-tachometer-alt mr-2"></i>QUALITY
+                            </label>
+                            <select id="quality" class="w-full px-4 py-3 bg-white brutal-border rounded-xl focus:ring-4 focus:ring-purple-500 outline-none font-bold text-gray-800">
+                                <option value="best">⚡ BEST QUALITY</option>
+                                <option value="1080">🎬 1080p HD</option>
+                                <option value="720">📺 720p HD</option>
+                                <option value="480">🖥️ 480p</option>
+                                <option value="360">📱 360p</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Download Button -->
+                    <button 
+                        onclick="startDownload()" 
+                        id="downloadBtn"
+                        class="w-full py-5 bg-gradient-to-r from-green-500 to-blue-500 text-white brutal-border rounded-2xl hover:from-green-600 hover:to-blue-600 font-black text-xl transition-all brutal-border-hover animate-glow"
+                    >
+                        <i class="fas fa-rocket mr-2"></i>DOWNLOAD NOW
+                    </button>
+                </div>
+
+                <!-- Progress Section -->
+                <div id="progressSection" class="hidden mt-8">
+                    <div class="glass rounded-2xl p-6 brutal-border">
+                        <div class="flex justify-between items-center mb-4">
+                            <span id="progressStatus" class="text-white font-black text-lg">STARTING DOWNLOAD...</span>
+                            <span id="progressPercent" class="text-white font-black text-xl">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-300 rounded-full h-4 mb-4 brutal-border">
+                            <div id="progressBar" class="progress-glow h-4 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between text-white text-sm font-bold">
+                            <span><i class="fas fa-tachometer-alt mr-1"></i>Speed: <span id="progressSpeed">0 B/s</span></span>
+                            <span><i class="fas fa-clock mr-1"></i>ETA: <span id="progressETA">--:--</span></span>
+                            <span><i class="fas fa-hourglass-half mr-1"></i>Elapsed: <span id="progressElapsed">0s</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Download Link -->
+                    <div id="downloadLink" class="hidden mt-6 text-center">
+                        <a id="fileDownload" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white brutal-border rounded-2xl hover:from-purple-700 hover:to-pink-700 font-black text-lg transition-all brutal-border-hover animate-bounce">
+                            <i class="fas fa-download mr-3 text-2xl"></i>
+                            <span>DOWNLOAD YOUR FILE</span>
+                        </a>
+                        <p class="text-white mt-3 font-bold" id="totalTime"></p>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="hidden mt-6 p-6 bg-red-500 brutal-border rounded-2xl">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-2xl text-white mr-3"></i>
+                        <span id="errorText" class="text-white font-black text-lg"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supported Platforms -->
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-black text-white text-center mb-8">SUPPORTED PLATFORMS</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- Platforms will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDownloadId = null;
+        let progressInterval = null;
+        let loadingStartTime = null;
+
+        // Supported platforms data
+        const platforms = [
+            { name: 'YouTube', icon: 'fab fa-youtube', color: 'bg-red-500' },
+            { name: 'TikTok', icon: 'fab fa-tiktok', color: 'bg-black' },
+            { name: 'Instagram', icon: 'fab fa-instagram', color: 'bg-pink-600' },
+            { name: 'Twitter', icon: 'fab fa-twitter', color: 'bg-blue-400' },
+            { name: 'Facebook', icon: 'fab fa-facebook', color: 'bg-blue-600' },
+            { name: 'Bilibili', icon: 'fas fa-play-circle', color: 'bg-blue-800' },
+            { name: 'Pinterest', icon: 'fab fa-pinterest', color: 'bg-red-600' },
+            { name: 'Reddit', icon: 'fab fa-reddit', color: 'bg-orange-500' },
+            { name: 'LinkedIn', icon: 'fab fa-linkedin', color: 'bg-blue-700' },
+            { name: 'Vimeo', icon: 'fab fa-vimeo', color: 'bg-blue-500' },
+            { name: 'Dailymotion', icon: 'fas fa-play', color: 'bg-blue-900' },
+            { name: 'Twitch', icon: 'fab fa-twitch', color: 'bg-purple-600' }
+        ];
+
+        // Initialize platform cards
+        function initPlatforms() {
+            const container = document.querySelector('.grid.grid-cols-2');
+            platforms.forEach(platform => {
+                const card = document.createElement('div');
+                card.className = 'platform-card glass rounded-2xl p-4 text-center cursor-pointer brutal-border';
+                card.innerHTML = `
+                    <i class="${platform.icon} text-3xl text-white mb-2"></i>
+                    <div class="text-white font-black text-sm">${platform.name}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function getVideoInfo() {
+            const url = document.getElementById('url').value.trim();
+            if (!url) {
+                showError('🚨 ENTER A URL, YOU MADLAD!');
+                return;
+            }
+
+            // Show loading animation
+            showLoading();
+            hideError();
+            document.getElementById('videoInfo').classList.add('hidden');
+            document.getElementById('downloadOptions').classList.add('hidden');
+            loadingStartTime = Date.now();
+
+            fetch('/get_info', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ url: url })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideLoading();
+                
+                if (data.error) {
+                    showError('❌ ' + data.error);
+                    return;
+                }
+
+                // Update loading time
+                updateLoadingTime();
+
+                // Display video info with platform detection
+                displayVideoInfo(data);
+                hideError();
+            })
+            .catch(error => {
+                hideLoading();
+                showError('💥 NETWORK ERROR: ' + error);
+            });
+        }
+
+        function displayVideoInfo(data) {
+    // Use platform_icon from backend response
+    const platformIcon = data.platform_icon || getPlatformIcon(data.platform);
+    const platformName = data.platform ? data.platform.toUpperCase() : 'UNKNOWN';
+    
+    document.getElementById('thumbnail').src = data.thumbnail;
+    document.getElementById('videoTitle').textContent = data.title;
+    document.getElementById('uploader').textContent = data.uploader;
+    document.getElementById('duration').textContent = formatDuration(data.duration);
+    document.getElementById('views').textContent = formatViews(data.view_count);
+    document.getElementById('processingTime').textContent = data.processing_time + 'ms';
+    document.getElementById('platformIcon').className = platformIcon;
+    document.getElementById('platformName').textContent = platformName;
+    
+    // Style platform badge based on platform
+    const badge = document.getElementById('platformBadge');
+    badge.className = `inline-flex items-center px-3 py-1 rounded-full text-white text-sm font-black mb-2 ${getPlatformColor(data.platform)}`;
+    
+    document.getElementById('videoInfo').classList.remove('hidden');
+    document.getElementById('downloadOptions').classList.remove('hidden');
+    
+    // Update quality options based on available formats
+    updateQualityOptions(data.formats);
+}
+
+        function getPlatformColor(platform) {
+            const colors = {
+                'youtube': 'bg-red-500',
+                'tiktok': 'bg-black',
+                'instagram': 'bg-pink-600',
+                'twitter': 'bg-blue-400',
+                'facebook': 'bg-blue-600',
+                'bilibili': 'bg-blue-800',
+                'pinterest': 'bg-red-600',
+                'reddit': 'bg-orange-500',
+                'linkedin': 'bg-blue-700',
+                'vimeo': 'bg-blue-500',
+                'dailymotion': 'bg-blue-900',
+                'twitch': 'bg-purple-600',
+                'unknown': 'bg-gray-600'
+            };
+            return colors[platform] || 'bg-gray-600';
+        }
+
+        function updateQualityOptions(formats) {
+            const qualitySelect = document.getElementById('quality');
+            qualitySelect.innerHTML = '<option value="best">⚡ BEST QUALITY</option>';
+            
+            if (formats && formats.length > 0) {
+                formats.forEach(format => {
+                    const option = document.createElement('option');
+                    option.value = format.quality === 'best' ? 'best' : format.quality.replace('p', '');
+                    option.textContent = `🎬 ${format.quality.toUpperCase()} • ${format.filesize_str}`;
+                    qualitySelect.appendChild(option);
+                });
+            }
+        }
+
+        function startDownload() {
+            const url = document.getElementById('url').value.trim();
+            const format = document.querySelector('input[name="format"]:checked').value;
+            const quality = document.getElementById('quality').value;
+
+            if (!url) {
+                showError('🚨 ENTER A URL FIRST!');
+                return;
+            }
+            function getPlatformIcon(platform) {
+    const icons = {
+        'youtube': 'fab fa-youtube',
+        'tiktok': 'fab fa-tiktok',
+        'instagram': 'fab fa-instagram',
+        'twitter': 'fab fa-twitter',
+        'facebook': 'fab fa-facebook',
+        'bilibili': 'fas fa-play-circle',
+        'pinterest': 'fab fa-pinterest',
+        'reddit': 'fab fa-reddit',
+        'linkedin': 'fab fa-linkedin',
+        'vimeo': 'fab fa-vimeo',
+        'dailymotion': 'fas fa-play',
+        'twitch': 'fab fa-twitch',
+        'unknown': 'fas fa-globe'
+    };
+    return icons[platform] || 'fas fa-globe';
+}
+
+            // Show progress section
+            document.getElementById('progressSection').classList.remove('hidden');
+            document.getElementById('downloadLink').classList.add('hidden');
+            hideError();
+
+            // Reset progress
+            updateProgress(0, '🚀 LAUNCHING DOWNLOAD...', '0 B/s', '--:--', '0s');
+
+            fetch('/download', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    url: url,
+                    format: format,
+                    quality: quality
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showError('💥 ' + data.error);
+                    return;
+                }
+
+                currentDownloadId = data.download_id;
+                startProgressCheck();
+            })
+            .catch(error => {
+                showError('💥 DOWNLOAD FAILED: ' + error);
+            });
+        }
+
+        function startProgressCheck() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+            }
+
+            progressInterval = setInterval(() => {
+                fetch(`/progress/${currentDownloadId}`)
+                    .then(response => response.json())
+                    .then(progress => {
+                        updateProgress(
+                            progress.progress, 
+                            getStatusMessage(progress.status),
+                            progress.speed || '0 B/s',
+                            progress.eta || '--:--',
+                            progress.elapsed_time ? progress.elapsed_time + 's' : '0s'
+                        );
+
+                        if (progress.status === 'completed') {
+                            clearInterval(progressInterval);
+                            document.getElementById('fileDownload').href = `/download_file/${currentDownloadId}`;
+                            document.getElementById('downloadLink').classList.remove('hidden');
+                            if (progress.total_time) {
+                                document.getElementById('totalTime').textContent = `✅ Download completed in ${progress.total_time}s`;
+                            }
+                        } else if (progress.status === 'error') {
+                            clearInterval(progressInterval);
+                            showError('💥 ' + (progress.error || 'Download failed'));
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Progress check failed:', error);
+                    });
+            }, 500);
+        }
+
+        function getStatusMessage(status) {
+            const messages = {
+                'starting': '🚀 INITIALIZING DOWNLOAD...',
+                'downloading': '⬇️ DOWNLOADING CONTENT...',
+                'processing': '⚡ PROCESSING FILE...',
+                'completed': '✅ DOWNLOAD COMPLETED!'
+            };
+            return messages[status] || status;
+        }
+
+        function updateProgress(percent, status, speed, eta, elapsed) {
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressStatus').textContent = status;
+            document.getElementById('progressSpeed').textContent = speed;
+            document.getElementById('progressETA').textContent = eta;
+            document.getElementById('progressElapsed').textContent = elapsed;
+        }
+
+        function showLoading() {
+            document.getElementById('loadingSection').classList.remove('hidden');
+            document.getElementById('checkBtn').disabled = true;
+            document.getElementById('checkBtn').innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i>PARSING...';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingSection').classList.add('hidden');
+            document.getElementById('checkBtn').disabled = false;
+            document.getElementById('checkBtn').innerHTML = '<i class="fas fa-bolt mr-2"></i>PARSE';
+        }
+
+        function updateLoadingTime() {
+            if (loadingStartTime) {
+                const loadTime = Date.now() - loadingStartTime;
+                document.getElementById('loadingTime').textContent = `Parsed in ${loadTime}ms`;
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('errorText').textContent = message;
+            document.getElementById('errorMessage').classList.remove('hidden');
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').classList.add('hidden');
+        }
+
+        function formatDuration(seconds) {
+            if (!seconds) return 'LIVE';
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            
+            if (hours > 0) {
+                return `${hours}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function formatViews(views) {
+            if (!views) return '0';
+            if (views >= 1000000) {
+                return (views / 1000000).toFixed(1) + 'M';
+            } else if (views >= 1000) {
+                return (views / 1000).toFixed(1) + 'K';
+            }
+            return views.toString();
+        }
+
+        // Initialize platform cards when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initPlatforms();
+            
+            // Add format selection interactivity
+            document.querySelectorAll('.format-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.format-option').forEach(opt => {
+                        opt.classList.remove('bg-purple-500', 'text-white');
+                        opt.classList.add('bg-white', 'text-gray-800');
+                    });
+                    this.classList.remove('bg-white', 'text-gray-800');
+                    this.classList.add('bg-purple-500', 'text-white');
+                    
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    
+                    // Show/hide quality options
+                    const qualityDiv = document.getElementById('qualityOptions');
+                    if (radio.value === 'mp3') {
+                        qualityDiv.classList.add('hidden');
+                    } else {
+                        qualityDiv.classList.remove('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
